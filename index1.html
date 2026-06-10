@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Gallina Rebelde</title>
+<!-- ════════════════════════════════════════════
+     FAVICON: pon aquí la ruta a tu ícono
+     Ejemplo: images/favicon.png  o  favicon.ico
+     ════════════════════════════════════════════ -->
+<link rel="icon" type="image/png" href="logopollos.png">
+<link rel="apple-touch-icon" href="logopollos.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- Barrio = graffiti urbano para el nombre de marca
+     Oswald = condensada con actitud para etiquetas y botones
+     Inter  = limpia para textos secundarios -->
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --negro: #0d0d0d;
+    --dorado: #f5c518;
+    --dorado-oscuro: #c9a010;
+    --blanco: #f9f7f0;
+    --rojo: #e63128;
+    --gris: #1a1a1a;
+    --gris2: #2a2a2a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── FONDO TEXTURA ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,197,24,0.10) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(230,49,40,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ── CONTENEDOR CENTRAL ── */
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+  }
+
+  /* ── MASCOTA / AVATAR ── */
+  .avatar-ring {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(var(--dorado), var(--rojo), var(--dorado));
+    box-shadow:
+      0 0 30px rgba(245,197,24,0.45),
+      0 0 60px rgba(245,197,24,0.20);
+    flex-shrink: 0;
+    animation: spin-ring 8s linear infinite;
+    margin-bottom: 0;
+  }
+  @keyframes spin-ring {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--gris);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    animation: spin-ring 8s linear infinite reverse;
+    overflow: hidden;
+  }
+  .avatar-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+
+  /* ── NOMBRE MARCA ── */
+  .brand-block {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .brand-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+  .brand-name {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(54px, 14vw, 84px);
+    line-height: 0.92;
+    color: var(--blanco);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    /* Brush 3D — imita el trazo del logo */
+    -webkit-text-stroke: 1.5px rgba(0,0,0,0.5);
+    text-shadow:
+      -1px -1px 0 rgba(0,0,0,0.4),
+       1px -1px 0 rgba(0,0,0,0.4),
+      -1px  1px 0 rgba(0,0,0,0.4),
+       3px  3px 0 rgba(0,0,0,0.7),
+       5px  5px 0 rgba(0,0,0,0.4),
+       0    0  20px rgba(245,197,24,0.15);
+  }
+  .brand-name span {
+    color: var(--dorado);
+    -webkit-text-stroke: 1.5px rgba(160,100,0,0.5);
+    text-shadow:
+      -1px -1px 0 rgba(0,0,0,0.4),
+       1px -1px 0 rgba(0,0,0,0.4),
+      -1px  1px 0 rgba(0,0,0,0.4),
+       3px  3px 0 rgba(100,60,0,0.8),
+       5px  5px 0 rgba(0,0,0,0.4),
+       0    0  30px rgba(245,197,24,0.3);
+  }
+  .brand-slogan {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 14px;
+    color: rgba(249,247,240,0.60);
+    margin-top: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── BADGE REBELDE ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--rojo);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 14px 4px 10px;
+    border-radius: 999px;
+    margin-top: 14px;
+    box-shadow: 0 4px 18px rgba(230,49,40,0.45);
+  }
+  .badge::before { content: '●'; font-size: 7px; animation: blink 1.4s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* ── SEPARADOR ── */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,197,24,0.25), transparent);
+    margin: 32px 0 28px;
+  }
+
+  /* ── TÍTULO SECCIÓN ── */
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(249,247,240,0.35);
+    margin-bottom: 16px;
+    align-self: flex-start;
+  }
+
+  /* ── BOTONES SOCIALES ── */
+  .links {
+    width: 100%;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .link-btn {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--gris2);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--blanco);
+    transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease, background 0.18s ease;
+    /* 3D card base */
+    box-shadow:
+      0 2px 0 rgba(0,0,0,0.6),
+      0 4px 12px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .link-btn:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow:
+      0 6px 0 rgba(0,0,0,0.5),
+      0 14px 30px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.10);
+  }
+  .link-btn:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  /* ── Variantes de color ── */
+  .link-btn.instagram { border-color: rgba(193,53,132,0.35); }
+  .link-btn.instagram:hover { background: rgba(193,53,132,0.15); border-color: rgba(193,53,132,0.6); box-shadow: 0 6px 0 rgba(0,0,0,0.5), 0 14px 30px rgba(193,53,132,0.25), inset 0 1px 0 rgba(255,255,255,0.10); }
+
+  .link-btn.tiktok { border-color: rgba(105,201,208,0.30); }
+  .link-btn.tiktok:hover { background: rgba(105,201,208,0.10); border-color: rgba(105,201,208,0.5); box-shadow: 0 6px 0 rgba(0,0,0,0.5), 0 14px 30px rgba(105,201,208,0.2), inset 0 1px 0 rgba(255,255,255,0.10); }
+
+  .link-btn.facebook { border-color: rgba(24,119,242,0.35); }
+  .link-btn.facebook:hover { background: rgba(24,119,242,0.12); border-color: rgba(24,119,242,0.6); box-shadow: 0 6px 0 rgba(0,0,0,0.5), 0 14px 30px rgba(24,119,242,0.25), inset 0 1px 0 rgba(255,255,255,0.10); }
+
+  .link-btn.youtube { border-color: rgba(255,0,0,0.35); }
+  .link-btn.youtube:hover { background: rgba(255,0,0,0.10); border-color: rgba(255,0,0,0.55); box-shadow: 0 6px 0 rgba(0,0,0,0.5), 0 14px 30px rgba(255,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.10); }
+
+  .link-btn.menu { border-color: rgba(245,197,24,0.35); }
+  .link-btn.menu:hover { background: rgba(245,197,24,0.10); border-color: rgba(245,197,24,0.6); box-shadow: 0 6px 0 rgba(0,0,0,0.5), 0 14px 30px rgba(245,197,24,0.25), inset 0 1px 0 rgba(255,255,255,0.10); }
+
+  /* ── ÍCONO ── */
+  .btn-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .instagram .btn-icon { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .tiktok    .btn-icon { background: #010101; border: 1px solid rgba(105,201,208,0.4); }
+  .facebook  .btn-icon { background: #1877f2; }
+  .youtube   .btn-icon { background: #ff0000; }
+  .menu      .btn-icon { background: linear-gradient(135deg,var(--dorado),var(--dorado-oscuro)); }
+
+  /* ── TEXTO BOTÓN ── */
+  .btn-text { flex: 1; }
+  .btn-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .btn-sub {
+    font-size: 12px;
+    color: rgba(249,247,240,0.45);
+    margin-top: 1px;
+    font-weight: 400;
+  }
+
+  /* ── FLECHA ── */
+  .btn-arrow {
+    font-size: 16px;
+    color: rgba(249,247,240,0.25);
+    transition: color 0.15s, transform 0.15s;
+  }
+  .link-btn:hover .btn-arrow { color: rgba(249,247,240,0.7); transform: translateX(3px); }
+
+  /* ── BOTÓN WHATSAPP (especial) ── */
+  .whatsapp-btn {
+    position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    /* fuerte 3D */
+    box-shadow:
+      0 5px 0 #14532d,
+      0 10px 30px rgba(34,197,94,0.40),
+      inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: transform 0.16s cubic-bezier(.34,1.56,.64,1), box-shadow 0.16s ease;
+    overflow: hidden;
+  }
+  .whatsapp-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg,rgba(255,255,255,0.15),transparent 60%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .whatsapp-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+      0 9px 0 #14532d,
+      0 18px 40px rgba(34,197,94,0.50),
+      inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .whatsapp-btn:active {
+    transform: translateY(2px) scale(0.99);
+    box-shadow: 0 2px 0 #14532d, 0 4px 12px rgba(34,197,94,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .whatsapp-pulse {
+    width: 10px; height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(255,255,255,0.7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+    70%  { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  }
+
+  /* ── PIE ── */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(249,247,240,0.22);
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+  }
+  .footer strong { color: var(--dorado); opacity: 0.6; }
+
+  /* ── PARTÍCULAS decorativas ── */
+  .sparks {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .spark {
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    background: var(--dorado);
+    opacity: 0;
+    animation: float-spark var(--dur) var(--delay) ease-in infinite;
+  }
+  @keyframes float-spark {
+    0%   { opacity: 0; transform: translateY(0) scale(1); }
+    20%  { opacity: 0.7; }
+    80%  { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-120px) scale(0.3) translateX(var(--dx)); }
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .wrap { padding: 36px 16px 56px; }
+    .brand-name { font-size: 54px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Partículas flotantes -->
+<div class="sparks" id="sparks"></div>
+
+<div class="wrap">
+
+  <!-- ════════════════════════════════════════════
+       LOGO: cambia "images/logo.png" por la ruta
+       a tu imagen, p.ej. "assets/gallina-logo.png"
+       ════════════════════════════════════════════ -->
+  <div class="avatar-ring">
+    <div class="avatar-inner">
+      <img src="logopollos.png" alt="La Gallina Rebelde" class="avatar-img">
+    </div>
+  </div>
+
+  <!-- Nombre y slogan -->
+  <div class="brand-block">
+    <p class="brand-eyebrow">Papas con pollo · Cuernavaca</p>
+    <h1 class="brand-name">La <span>Gallina</span><br>Rebelde</h1>
+    <p class="brand-slogan">"El antojo se volvió rebelde."</p>
+    <div class="badge">Abierto hoy · ¡Únete al Gallinero!</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Redes sociales -->
+  <p class="section-label">Síguenos en el gallinero</p>
+
+  <div class="links">
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/lagallina_rebelde?igsh=MWQzcGphb24wZHJ0aQ==" target="_blank" rel="noopener" class="link-btn instagram" id="btn-ig">
+      <div class="btn-icon">📸</div>
+      <div class="btn-text">
+        <div class="btn-label">Instagram</div>
+        <div class="btn-sub">@lagallinarebelde</div>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@lagallinarebelde?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="link-btn tiktok" id="btn-tt">
+      <div class="btn-icon">🎵</div>
+      <div class="btn-text">
+        <div class="btn-label">TikTok</div>
+        <div class="btn-sub">@lagallinarebelde</div>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/share/1VKUuikQKU/" target="_blank" rel="noopener" class="link-btn facebook" id="btn-fb">
+      <div class="btn-icon">👥</div>
+      <div class="btn-text">
+        <div class="btn-label">Facebook</div>
+        <div class="btn-sub">La Gallina Rebelde Oficial</div>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://youtube.com/@TUUSUARIO" target="_blank" rel="noopener" class="link-btn youtube" id="btn-yt">
+      <div class="btn-icon">▶️</div>
+      <div class="btn-text">
+        <div class="btn-label">YouTube</div>
+        <div class="btn-sub">YA CASI &amp; PROXIMAMENTE</div>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+    <!-- Menú / Carta -->
+    <a href="#" target="_blank" rel="noopener" class="link-btn menu" id="btn-menu">
+      <div class="btn-icon">🍟</div>
+      <div class="btn-text">
+        <div class="btn-label">Ver el Menú Rebelde</div>
+        <div class="btn-sub">La Pollita · La Bandida · La Jefa...</div>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+  </div>
+
+  <!-- WhatsApp CTA -->
+  <a href="https://wa.me/527701253862?text=¡Qué%20onda%20rebelde!%20Quiero%20hacer%20un%20pedido%20🐔" 
+     target="_blank" rel="noopener" 
+     class="whatsapp-btn" id="btn-wa">
+    <div class="whatsapp-pulse"></div>
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.516.677 4.873 1.854 6.9L2 30l7.294-1.832A13.915 13.915 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.5a11.42 11.42 0 01-5.82-1.592l-.418-.248-4.33 1.088 1.12-4.218-.272-.434A11.464 11.464 0 014.5 16C4.5 9.649 9.649 4.5 16 4.5S27.5 9.649 27.5 16 22.351 27.5 16 27.5zm6.29-8.61c-.346-.173-2.044-1.008-2.36-1.124-.317-.115-.547-.173-.778.174-.23.346-.894 1.124-1.096 1.355-.202.23-.403.26-.75.087-.346-.174-1.46-.538-2.782-1.716-1.028-.917-1.72-2.049-1.922-2.395-.202-.346-.021-.532.152-.704.156-.155.346-.404.52-.606.173-.202.23-.346.346-.577.115-.23.058-.433-.029-.606-.087-.173-.778-1.873-1.066-2.565-.28-.673-.564-.582-.778-.592l-.663-.012c-.23 0-.606.087-.923.433-.317.346-1.21 1.182-1.21 2.882s1.24 3.342 1.413 3.573c.173.23 2.44 3.727 5.912 5.224.827.357 1.473.57 1.977.73.83.264 1.587.226 2.184.137.667-.1 2.044-.836 2.332-1.643.288-.808.288-1.5.202-1.643-.087-.144-.317-.23-.663-.404z"/>
+    </svg>
+    ¡Pide ahora por WhatsApp!
+  </a>
+
+  <!-- Footer -->
+  <div class="footer">
+    <strong>La Gallina Rebelde</strong><br>
+    Papas con pollo · Hecho con actitud 🐔<br>
+    El Gallinero siempre está abierto
+  </div>
+
+</div>
+
+<script>
+  // ── Partículas flotantes ──
+  const sparksEl = document.getElementById('sparks');
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.cssText = `
+      left: ${Math.random()*100}%;
+      bottom: ${Math.random()*30}px;
+      --dur: ${4+Math.random()*6}s;
+      --delay: ${Math.random()*8}s;
+      --dx: ${(Math.random()-0.5)*60}px;
+      width: ${1+Math.random()*2.5}px;
+      height: ${1+Math.random()*2.5}px;
+      background: ${Math.random()>0.5 ? '#f5c518' : '#e63128'};
+    `;
+    sparksEl.appendChild(s);
+  }
+
+  // ── Ripple click en botones ──
+  document.querySelectorAll('.link-btn, .whatsapp-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const circle = document.createElement('span');
+      const d = Math.max(this.clientWidth, this.clientHeight);
+      const rect = this.getBoundingClientRect();
+      circle.style.cssText = `
+        position:absolute;width:${d}px;height:${d}px;
+        left:${e.clientX-rect.left-d/2}px;
+        top:${e.clientY-rect.top-d/2}px;
+        background:rgba(255,255,255,0.12);
+        border-radius:50%;
+        transform:scale(0);
+        animation:ripple .5s ease-out forwards;
+        pointer-events:none;
+      `;
+      this.style.position = 'relative';
+      this.style.overflow = 'hidden';
+      this.appendChild(circle);
+      setTimeout(() => circle.remove(), 600);
+    });
+  });
+
+  // Inject ripple keyframes
+  const style = document.createElement('style');
+  style.textContent = `@keyframes ripple{to{transform:scale(2.5);opacity:0}}`;
+  document.head.appendChild(style);
+
+  // ── Modal de edición de links (doble click para cambiar URL) ──
+  // (Útil en desarrollo; en producción puedes eliminar este bloque)
+  const editMap = {
+    'btn-ig':   { label:'Instagram', field:'@usuario' },
+    'btn-tt':   { label:'TikTok',    field:'@usuario' },
+    'btn-fb':   { label:'Facebook',  field:'usuario' },
+    'btn-yt':   { label:'YouTube',   field:'@canal' },
+    'btn-menu': { label:'Menú URL',  field:'https://...' },
+    'btn-wa':   { label:'WhatsApp número (52XXXXXXXXXX)', field:'52XXXXXXXXXX' },
+  };
+</script>
+
+</body>
+</html>
